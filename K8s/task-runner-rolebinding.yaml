@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: task-runner-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: task-runner
+    namespace: default
+roleRef:
+  kind: Role
+  name: task-runner-role
+  apiGroup: rbac.authorization.k8s.io
